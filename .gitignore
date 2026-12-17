@@ -1,0 +1,9 @@
+node_modules/
+target/
+uploads/
+outputs/
+.env
+.vscode/
+*.rar
+*.code-workspace
+SakuraPix_Studio/

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SakuraPix Studio Pro — Node.js • MySQL XAMPP • Java NetBeans • RBAC 24h</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Multi-Layer Ambient Aurora + Animated Grid + Interactive Canvas (Petals, Constellations, Sparks, Confetti) -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <canvas id="petal-canvas"></canvas>
+
+    <!-- Shared SVG Gradient Definition for Rings -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="sakuraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff6b9d" />
+                <stop offset="55%" stop-color="#ec3f7d" />
+                <stop offset="100%" stop-color="#9333ea" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- =====================================================================
+         SCREEN 1: LANDING HERO
+         ===================================================================== -->
+    <section id="landing-screen">
+        <div class="landing-top-bar">
+            <button type="button" class="icon-btn" id="btn-fx-landing" onclick="toggleFxMode()" title="Mức hiệu ứng Animation">✨</button>
+            <button type="button" class="icon-btn" id="btn-theme-landing" onclick="toggleTheme()" title="Chuyển sáng / tối">🌙</button>
+        </div>
+
+        <div class="hero-shell">
+            <div class="hero-content">
+                <div class="hero-pill">
+                    <span class="pulse-dot" id="hero-status-dot"></span>
+                    <span id="hero-status-text">Đang kiểm tra liên kết Node.js • MySQL XAMPP • Java NetBeans...</span>
+                </div>
+                <h1 class="hero-title">
+                    Hệ Thống Quản Lý &amp; Đóng Dấu Ảnh <span class="grad-text">SakuraPix Pro</span>
+                </h1>
+                <p class="hero-desc">
+                    Liên kết đồng bộ <b>Node.js Express + MySQL XAMPP + Java NetBeans Bridge + VS Code</b> — gồm 5 phân khu hoàn chỉnh, 200 ảnh mẫu, so sánh Trước/Sau, tải ZIP hàng loạt, phiên JWT tự đăng xuất sau 24h và hệ thống phân quyền bảo mật RBAC.
+                </p>
+
+                <div class="hero-actions">
+                    <button type="button" class="btn btn-primary btn-lg" onclick="goToAuth()">
+                        🔐 Mở Khung Đăng Nhập Bảo Mật ✨
+                    </button>
+                    <button type="button" class="btn btn-soft btn-lg" onclick="quickLoginRole('ADMIN')">
+                       👤 Dùng thử tài khoản Demo →
+                    </button>
+                </div>
+
+                <div class="stack-strip">
+                    <div class="stack-card" data-tilt>
+                        <b>🟢 Node.js API</b>
+                        <span id="hero-node-state">Express 5 + JWT 24h</span>
+                    </div>
+                    <div class="stack-card" data-tilt>
+                        <b>🗄️ MySQL XAMPP</b>
+                        <span id="hero-mysql-state">CSDL btl_xuly_anh</span>
+                    </div>
+                    <div class="stack-card" data-tilt>
+                        <b>☕ Java NetBeans</b>
+                        <span id="hero-java-state">BatchImageCore.jar</span>
+                    </div>
+                    <div class="stack-card" data-tilt>
+                        <b>🛡️ Bảo Mật RBAC</b>
+                        <span>bcrypt • Audit Log</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit hero-orbit-1"></div>
+                <div class="hero-orbit hero-orbit-2"></div>
+
+                <div class="showcase-card showcase-float-right" data-tilt>
+                    <div style="font-size: 11px; color: var(--text-muted); font-weight: 700;">Lõi xử lý đa tầng</div>
+                    <div style="font-size: 18px; font-weight: 800; color: var(--pink-500); margin-top: 2px;">Java + Node + Canvas</div>
+                    <div style="font-size: 11px; color: var(--success); font-weight: 700; margin-top: 4px;">● Đồng bộ MySQL Live</div>
+                </div>
+
+                <div class="showcase-card showcase-main" data-tilt>
+                    <div class="scanner-frame">
+                        <canvas id="hero-showcase-canvas" width="600" height="400"></canvas>
+                        <div class="scanner-after-veil"></div>
+                        <div class="scanner-beam"></div>
+                    </div>
+                    <div class="showcase-meta">
+                        <div>
+                            <div style="font-weight: 800;">Hoàng Hôn Phú Sĩ #001</div>
+                            <div style="font-size: 11.5px; color: var(--text-muted);">Live Scanner • Watermark ©</div>
+                        </div>
+                        <span class="showcase-badge">24h JWT</span>
+                    </div>
+                </div>
+
+                <div class="showcase-card showcase-float-left" data-tilt>
+                    <div style="font-size: 11.5px; font-weight: 700; color: var(--text-secondary);">Hiệu suất xử lý lô</div>
+                    <div class="mini-bars">
+                        <span style="height: 45%"></span>
+                        <span style="height: 82%"></span>
+                        <span style="height: 62%"></span>
+                        <span style="height: 96%"></span>
+                        <span style="height: 74%"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: HOLOGRAPHIC ANIMATED LOGIN FRAME (24H AUTO-LOGOUT)
+         ===================================================================== -->
+    <section id="auth-screen" class="hidden">
+        <div class="auth-aura-shell" id="auth-portal" data-tilt>
+            <div class="auth-card">
+                <div class="auth-shield-wrap">
+                    <div class="shield-ring"></div>
+                    <div class="shield-ring-2"></div>
+                    <div class="shield-core" id="auth-shield-icon">🔐</div>
+                </div>
+
+                <div class="auth-brand">
+                    <h2>SakuraPix Security Gate</h2>
+                    <p>Phiên đăng nhập mã hóa JWT • Tự động đăng xuất sau 24 giờ</p>
+                </div>
+
+                <div class="auth-security-bar">
+                    <span class="sec-mini-pill">🔒 bcrypt 10 rounds</span>
+                    <span class="sec-mini-pill">⏱️ Auto-Logout 24h</span>
+                    <span class="sec-mini-pill">🛡️ Phân quyền RBAC</span>
+                </div>
+
+                <div class="auth-tabs" id="auth-tabs-bar">
+                    <div class="auth-tab-slider"></div>
+                    <div class="auth-tab active" id="tab-login" onclick="switchAuth('login')">Đăng nhập</div>
+                    <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Đăng ký mới</div>
+                </div>
+
+                <form id="form-login" class="auth-form-anim" onsubmit="event.preventDefault(); handleLogin();">
+                    <div class="form-group">
+                        <label for="login-user">Tên đăng nhập hoặc Email</label>
+                        <div class="input-anim-wrap">
+                            <input type="text" id="login-user" autocomplete="username" placeholder="Nhập admin, demo hoặc tài khoản mới...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-pass">Mật khẩu bảo mật</label>
+                        <div class="input-anim-wrap">
+                            <input type="password" id="login-pass" autocomplete="current-password" placeholder="Nhập mật khẩu...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width: 100%; padding: 12px; margin-top: 6px;">
+                        🚀 Xác Thực &amp; Vào Studio (Phiên 24h)
+                    </button>
+                </form>
+
+                <form id="form-register" class="hidden auth-form-anim" onsubmit="event.preventDefault(); handleRegister();">
+                    <div class="form-group">
+                        <label for="reg-user">Tên đăng nhập mới</label>
+                        <div class="input-anim-wrap">
+                            <input type="text" id="reg-user" placeholder="VD: minhvu2026">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email cá nhân</label>
+                        <div class="input-anim-wrap">
+                            <input type="email" id="reg-email" placeholder="tenban@sakurapix.vn">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Mật khẩu (tối thiểu 4 ký tự)</label>
+                        <div class="input-anim-wrap">
+                            <input type="password" id="reg-pass" placeholder="Mã hóa bcrypt tự động...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-reg-submit" style="width: 100%; padding: 12px; margin-top: 6px;">
+                        ✨ Tạo Tài Khoản MySQL &amp; Bắt Đầu
+                    </button>
+                </form>
+
+                <div class="auth-divider">tài khoản mẫu sẵn có trong MySQL XAMPP</div>
+
+                <div class="quick-creds">
+                   
+                        🌸 User (demo / 1234)
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 12px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="backToLanding()">← Quay lại Trang Giới Thiệu</button>
+                </div>
+
+                <div class="msg-box" id="auth-msg"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: MAIN 5-PAGE FULL-STACK WORKSPACE
+         ===================================================================== -->
+    <section id="app-screen" class="hidden">
+        <header class="navbar">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <div class="brand" onclick="switchPage('home')">
+                    <span class="brand-mark">🌸</span>
+                    <span class="brand-text">SakuraPix Pro</span>
+                </div>
+                <div class="live-pills">
+                    <span class="status-pill" id="pill-node">● Node.js</span>
+                    <span class="status-pill" id="pill-mysql">● MySQL XAMPP</span>
+                    <span class="status-pill" id="pill-java">● Java NetBeans</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button type="button" class="icon-btn" id="btn-fx" onclick="toggleFxMode()" title="Bật / giảm animation">✨</button>
+                <button type="button" class="icon-btn" id="btn-theme" onclick="toggleTheme()" title="Chuyển sáng / tối">🌙</button>
+                <span class="timer-pill" id="countdown-timer" title="Hệ thống tự động đăng xuất khi hết 24h">⏳ 24:00:00</span>
+                <div class="user-chip" onclick="switchPage('profile')" title="Trang cá nhân & Bảo mật">
+                    <span class="user-chip-avatar" id="nav-avatar">U</span>
+                    <b id="display-username">User</b>
+                    <span class="role-badge" id="nav-role-badge">USER</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="logout()">Đăng xuất</button>
+            </div>
+        </header>
+
+        <div class="studio-layout">
+            <aside class="sidebar">
+                <div class="side-group-label">5 Phân Khu Chức Năng</div>
+                <button type="button" class="side-item active" id="nav-home" onclick="switchPage('home')">
+                    <span class="side-item-main"><span>📊</span><span>1. Trang Chủ &amp; Thống Kê</span></span>
+                </button>
+                <button type="button" class="side-item" id="nav-samples" onclick="switchPage('samples')">
+                    <span class="side-item-main"><span>🖼️</span><span>2. Kho 200 Ảnh Mẫu</span></span>
+                    <span class="side-count">200</span>
+                </button>
+                <button type="button" class="side-item" id="nav-studio" onclick="switchPage('studio')">
+                    <span class="side-item-main"><span>🎨</span><span>3. Sửa Chữa &amp; Đóng Dấu</span></span>
+                    <span class="side-count" id="nav-batch-count">0</span>
+                </button>
+                <button type="button" class="side-item" id="nav-storage" onclick="switchPage('storage')">
+                    <span class="side-item-main"><span>🗂️</span><span>4. Trang Quản Lý Ảnh</span></span>
+                    <span class="side-count" id="nav-storage-count">0</span>
+                </button>
+                <button type="button" class="side-item" id="nav-profile" onclick="switchPage('profile')">
+                    <span class="side-item-main"><span>🛡️</span><span>5. Cá Nhân &amp; Bảo Mật</span></span>
+                </button>
+
+                <div class="side-footer-card">
+                    <strong id="side-mode-title">🔗 Liên Kết Đa Tầng</strong>
+                    <span id="side-mode-desc">Đồng bộ trực tiếp Node.js + MySQL XAMPP (`btl_xuly_anh`) + Java NetBeans `.jar` + VS Code.</span>
+                </div>
+            </aside>
+
+            <div style="min-width: 0;">
+                <!-- PAGE 1: TRANG CHỦ & THỐNG KÊ + TRẠNG THÁI HỆ THỐNG -->
+                <main id="page-home" class="page-card page-enter">
+                    <div class="page-head">
+                        <div>
+                            <h2>📊 Trung Tâm Điều Hành &amp; Liên Kết Hệ Thống</h2>
+                            <p>Theo dõi trực tiếp kết nối Node.js, MySQL (XAMPP), Java NetBeans, phân quyền bảo mật và thống kê xử lý ảnh.</p>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button type="button" class="btn btn-soft btn-sm" onclick="refreshSystemHealth(true)">🔄 Kiểm tra kết nối</button>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="switchPage('studio')">+ Mở Studio Hàng Loạt</button>
+                        </div>
+                    </div>
+
+                    <div class="integration-grid">
+                        <div class="int-node" data-tilt>
+                            <div class="int-icon">🟢</div>
+                            <div class="int-meta">
+                                <b>Node.js Express API</b>
+                                <span id="dash-node-info">Đang kiểm tra...</span>
+                            </div>
+                        </div>
+                        <div class="int-node" data-tilt>
+                            <div class="int-icon">🗄️</div>
+                            <div class="int-meta">
+                                <b>MySQL XAMPP (3306)</b>
+                                <span id="dash-mysql-info">Đang kiểm tra...</span>
+                            </div>
+                        </div>
+                        <div class="int-node" data-tilt>
+                            <div class="int-icon">☕</div>
+                            <div class="int-meta">
+                                <b>Java NetBeans Bridge</b>
+                                <span id="dash-java-info">Đang kiểm tra...</span>
+                            </div>
+                        </div>
+                        <div class="int-node" data-tilt>
+                            <div class="int-icon">💻</div>
+                            <div class="int-meta">
+                                <b>VS Code &amp; NetBeans Sync</b>
+                                <span id="dash-nb-batches">Đồng bộ bảng lich_su_xu_ly</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="stat-box" data-tilt>
+                            <div class="stat-label">Tổng ảnh trong kho cá nhân</div>
+                            <div class="stat-num" id="stat-total-imgs">0</div>
+                            <div class="stat-sub" id="stat-storage-size">Dung lượng: 0 KB</div>
+                        </div>
+                        <div class="stat-box" data-tilt>
+                            <div class="stat-label">Kho ảnh nghệ thuật mẫu</div>
+                            <div class="stat-num">200</div>
+                            <div class="stat-sub">8 phong cách nghệ thuật HD</div>
+                        </div>
+                        <div class="stat-box" data-tilt>
+                            <div class="stat-label">Tự đăng xuất bảo mật (24h)</div>
+                            <div class="stat-num" style="font-size: 23px;" id="stat-session-left">24:00:00</div>
+                            <div class="stat-sub">JWT HS256 • Auto-Logout</div>
+                        </div>
+                        <div class="stat-box" data-tilt>
+                            <div class="stat-label">Vai trò &amp; Quyền truy cập</div>
+                            <div class="stat-num" style="font-size: 21px; color: var(--pink-500);" id="stat-role-display">USER</div>
+                            <div class="stat-sub" id="stat-sec-mode">RBAC &amp; Audit Log Bật</div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="chart-wrap">
+                            <div class="chart-title">
+                                <h4>📈 Phân bổ bộ lọc &amp; thao tác đóng dấu</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);">Cập nhật tự động</span>
+                            </div>
+                            <div class="bar-chart" id="usage-bar-chart"></div>
+                        </div>
+                        <div class="chart-wrap">
+                            <div class="chart-title">
+                                <h4>🍩 Tỷ lệ định dạng &amp; Engine xử lý</h4>
+                            </div>
+                            <div class="donut-wrap" id="usage-donut-wrap"></div>
+                        </div>
+                    </div>
+
+                    <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">🧭 Điều hướng nhanh các phân khu</h4>
+                    <div class="quick-nav-grid">
+                        <div class="q-card" data-tilt onclick="switchPage('samples')">
+                            <div class="q-icon">🖼️</div>
+                            <b>Kho 200 Ảnh Mẫu</b>
+                            <p>Tìm kiếm, lọc 8 chủ đề nghệ thuật và nạp hàng loạt vào bàn chỉnh sửa.</p>
+                        </div>
+                        <div class="q-card" data-tilt onclick="switchPage('studio')">
+                            <div class="q-icon">🎨</div>
+                            <b>Sửa Chữa &amp; Đóng Dấu</b>
+                            <p>Chọn lõi Java NetBeans / Node.js / Canvas Pro, so sánh Trước/Sau, xuất ZIP.</p>
+                        </div>
+                        <div class="q-card" data-tilt onclick="switchPage('storage')">
+                            <div class="q-icon">🗂️</div>
+                            <b>Trang Quản Lý Ảnh</b>
+                            <p>Xem Lightbox, tìm kiếm, tải ZIP toàn bộ hoặc xóa vĩnh viễn khỏi MySQL &amp; ổ đĩa.</p>
+                        </div>
+                        <div class="q-card" data-tilt onclick="switchPage('profile')">
+                            <div class="q-icon">🛡️</div>
+                            <b>Cá Nhân &amp; Bảo Mật RBAC</b>
+                            <p>Đếm ngược 24h, ma trận phân quyền, nhật ký bảo mật &amp; quản trị tài khoản.</p>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- PAGE 2: ẢNH MẪU -->
+                <main id="page-samples" class="page-card hidden">
+                    <div class="page-head">
+                        <div>
+                            <h2>🖼️ Thư Viện 200 Ảnh Nghệ Thuật Mẫu</h2>
+                            <p>Bấm xem chi tiết độ phân giải HD, sửa ngay hoặc thêm nhiều ảnh vào lô xử lý.</p>
+                        </div>
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                            <input type="search" id="sample-search" placeholder="Tìm tên hoặc mã (#12)..." style="width:220px" oninput="onSampleFilterChange()">
+                            <select id="sample-page-select" onchange="renderSamplePage(parseInt(this.value))" style="width:auto"></select>
+                        </div>
+                    </div>
+                    <div class="filter-toolbar">
+                        <div class="chip-bar" id="sample-category-chips"></div>
+                        <button type="button" class="btn btn-soft btn-sm" onclick="addRandomBatchSamples()">🎲 Nạp nhanh 5 ảnh mẫu vào lô</button>
+                    </div>
+                    <div class="gallery" id="sample-gallery"></div>
+                    <div class="pagination-bar" id="sample-pagination"></div>
+                </main>
+
+                <!-- PAGE 3: BỘ CÔNG CỤ SỬA CHỮA & ĐÓNG DẤU -->
+                <main id="page-studio" class="editor-grid hidden">
+                    <div class="page-card">
+                        <div id="drop-area" class="dropzone">
+                            <div class="drop-icon">📂</div>
+                            <div style="font-weight:800;font-size:15px;margin-bottom:6px" id="file-count-label">
+                                Kéo thả nhiều ảnh vào đây hoặc chọn từ máy tính
+                            </div>
+                            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px">
+                                Hỗ trợ tối đa 50 ảnh / lô • Liên kết trực tiếp Java NetBeans (.jar), Node.js Jimp &amp; Hybrid Canvas
+                            </div>
+                            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('img-files').click()">+ Chọn Nhiều Ảnh</button>
+                                <button type="button" class="btn btn-soft btn-sm" onclick="document.getElementById('img-folder').click()">📁 Mở Cả Thư Mục</button>
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="switchPage('samples')">🖼️ Lấy Ảnh Mẫu</button>
+                                <button type="button" class="btn btn-danger btn-sm hidden" id="btn-clear-batch" onclick="clearBatchFiles()">✕ Xóa lô ảnh</button>
+                            </div>
+                            <input type="file" id="img-files" multiple accept="image/*" class="hidden" onchange="handleFilesInput(this.files)">
+                            <input type="file" id="img-folder" webkitdirectory directory multiple class="hidden" onchange="handleFilesInput(this.files)">
+                        </div>
+
+                        <div id="batch-thumbs" class="batch-strip hidden"></div>
+
+                        <div class="preview-box">
+                            <div class="preview-toolbar">
+                                <div style="display:flex;gap:6px">
+                                    <button type="button" class="btn btn-soft btn-sm" onclick="stepPreview(-1)">◀ Trước</button>
+                                    <button type="button" class="btn btn-soft btn-sm" onclick="stepPreview(1)">Sau ▶</button>
+                                </div>
+                                <span style="font-size:13px;font-weight:700" id="preview-title">👁️ Xem trước trực tiếp (Live Preview)</span>
+                                <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-compare" onclick="toggleCompareMode()">⇄ So sánh Trước / Sau: Tắt</button>
+                            </div>
+
+                            <div class="preview-stage" id="preview-stage">
+                                <span id="preview-placeholder" style="color:var(--text-muted);font-size:13.5px;text-align:center;padding:20px">
+                                    Kéo thả ảnh, mở thư mục hoặc chọn từ <b>Kho 200 ảnh mẫu</b> để chỉnh sửa &amp; đóng dấu trực tiếp
+                                </span>
+                                <div class="compare-container hidden" id="compare-container">
+                                    <canvas id="live-preview-canvas"></canvas>
+                                    <div id="before-layer" class="hidden"><canvas id="before-preview-canvas"></canvas></div>
+                                    <div id="compare-divider" class="hidden"><div class="compare-knob">⇄</div></div>
+                                    <span class="compare-tag left hidden" id="tag-before">Ảnh gốc</span>
+                                    <span class="compare-tag right hidden" id="tag-after">Đã chỉnh</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="batch-progress-panel" class="progress-panel hidden">
+                            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700">
+                                <span id="progress-label">Đang xử lý...</span>
+                                <span id="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                        </div>
+
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+                            <h4 style="font-size:14.5px;font-weight:800">✨ Kết quả lô ảnh vừa xuất</h4>
+                            <button type="button" class="btn btn-primary btn-sm hidden" id="btn-download-zip" onclick="downloadLastBatchZip()">📦 Tải toàn bộ lô (.ZIP)</button>
+                        </div>
+                        <div class="gallery" id="process-result">
+                            <div style="grid-column:1/-1;text-align:center;padding:22px;color:var(--text-muted);font-size:13px;border:1px dashed var(--border);border-radius:14px">
+                                Nạp ảnh và bấm <b>Áp Dụng &amp; Xuất Hàng Loạt</b> để xử lý và đồng bộ vào MySQL XAMPP.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-panel">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                            <h3 style="font-size:16px;font-weight:800">🛠️ Công Cụ Sửa &amp; Đóng Dấu</h3>
+                            <button type="button" class="btn btn-ghost btn-sm" onclick="resetControls()">↺ Đặt lại</button>
+                        </div>
+
+                        <div class="sec-head">
+                            <span>1. Lõi Xử Lý (Engine Liên Kết)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="proc-mode">Chọn Engine xử lý ảnh</label>
+                            <select id="proc-mode">
+                                <option value="CANVAS_SYNC">🎨 Hybrid Studio Pro (Đủ FX + Lưu MySQL)</option>
+                                <option value="JAVA">☕ Java NetBeans Core (BatchImageCore.jar)</option>
+                                <option value="NODEJS">🟢 Node.js Server (Jimp Engine)</option>
+                            </select>
+                        </div>
+
+                        <div class="sec-head">
+                            <span>2. Mẫu 1-Click &amp; Preset MySQL</span>
+                            <button type="button" class="btn btn-soft btn-sm" style="padding:3px 9px;font-size:11px" onclick="saveCustomPreset()">+ Lưu Preset</button>
+                        </div>
+                        <div class="preset-grid" id="preset-grid"></div>
+
+                        <div class="sec-head"><span>3. Chỉnh Màu &amp; Hiệu Ứng</span></div>
+                        <div class="form-group">
+                            <label for="proc-filter">Bộ lọc màu</label>
+                            <select id="proc-filter" onchange="scheduleLivePreview()">
+                                <option value="NONE">Màu gốc (Original)</option>
+                                <option value="GRAYSCALE">Đen trắng cổ điển (Grayscale)</option>
+                                <option value="SEPIA">Nâu ấm hoài cổ (Sepia)</option>
+                                <option value="VINTAGE">Phim Nhật Bản (Warm Sakura)</option>
+                                <option value="COOL">Tông lạnh điện ảnh (Cyber Cool)</option>
+                                <option value="NOIR">Đen trắng tương phản cao (Noir)</option>
+                                <option value="INVERT">Đảo màu âm bản (Invert)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Độ sáng (Brightness) <span class="val-badge" id="bright-val">0%</span></label>
+                            <input type="range" id="proc-bright" min="-0.5" max="0.5" step="0.05" value="0" oninput="scheduleLivePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>Độ tương phản (Contrast) <span class="val-badge" id="contrast-val">0%</span></label>
+                            <input type="range" id="proc-contrast" min="-0.5" max="0.5" step="0.05" value="0" oninput="scheduleLivePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>Độ bão hòa (Saturation) <span class="val-badge" id="sat-val">0%</span></label>
+                            <input type="range" id="proc-sat" min="-1" max="1" step="0.05" value="0" oninput="scheduleLivePreview()">
+                        </div>
+                        <div class="row-2">
+                            <div class="form-group">
+                                <label>Làm mờ <span class="val-badge" id="blur-val">0px</span></label>
+                                <input type="range" id="proc-blur" min="0" max="12" step="1" value="0" oninput="scheduleLivePreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>Khung bóng <span class="val-badge" id="shadow-val">0px</span></label>
+                                <input type="range" id="proc-shadow" min="0" max="32" step="2" value="0" oninput="scheduleLivePreview()">
+                            </div>
+                        </div>
+
+                        <div class="sec-head"><span>4. Đóng Dấu Bản Quyền (Chữ &amp; Logo)</span></div>
+                        <div class="form-group">
+                            <label for="proc-wm">Nội dung chữ đóng dấu</label>
+                            <input type="text" id="proc-wm" placeholder="VD: © SakuraPix 2026" oninput="scheduleLivePreview()">
+                        </div>
+                        <div class="row-2">
+                            <div class="form-group">
+                                <label for="proc-wm-pos">Vị trí dấu</label>
+                                <select id="proc-wm-pos" onchange="scheduleLivePreview()">
+                                    <option value="BOTTOM_LEFT">Góc dưới trái</option>
+                                    <option value="BOTTOM_RIGHT">Góc dưới phải</option>
+                                    <option value="TOP_LEFT">Góc trên trái</option>
+                                    <option value="TOP_RIGHT">Góc trên phải</option>
+                                    <option value="CENTER">Chính giữa ảnh</option>
+                                    <option value="TILED">Lưới chéo toàn ảnh</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="proc-wm-color">Màu chữ dấu</label>
+                                <input type="color" id="proc-wm-color" value="#ffffff" oninput="scheduleLivePreview()">
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div class="form-group">
+                                <label>Cỡ chữ <span class="val-badge" id="wm-size-val">28px</span></label>
+                                <input type="range" id="proc-wm-size" min="14" max="72" step="2" value="28" oninput="scheduleLivePreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>Độ mờ <span class="val-badge" id="wm-opacity-val">85%</span></label>
+                                <input type="range" id="proc-wm-opacity" min="15" max="100" step="5" value="85" oninput="scheduleLivePreview()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Đóng dấu bằng Logo PNG (Tùy chọn)</label>
+                            <div style="display:flex;gap:8px;align-items:center">
+                                <button type="button" class="btn btn-soft btn-sm" style="flex:1" onclick="document.getElementById('wm-logo-file').click()" id="btn-wm-logo">🏷️ Chọn ảnh Logo PNG</button>
+                                <button type="button" class="btn btn-danger btn-sm hidden" id="btn-clear-logo" onclick="clearWatermarkLogo()">✕</button>
+                            </div>
+                            <input type="file" id="wm-logo-file" accept="image/*" class="hidden" onchange="handleLogoUpload(this.files[0])">
+                        </div>
+
+                        <div class="sec-head"><span>5. Xoay, Kích Thước &amp; Xuất</span></div>
+                        <div class="row-2">
+                            <div class="form-group">
+                                <label for="proc-rotate">Xoay ảnh</label>
+                                <select id="proc-rotate" onchange="scheduleLivePreview()">
+                                    <option value="0">0° (Gốc)</option>
+                                    <option value="90">90° phải</option>
+                                    <option value="180">180° ngược</option>
+                                    <option value="270">270° trái</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="proc-flip">Lật ảnh</label>
+                                <select id="proc-flip" onchange="scheduleLivePreview()">
+                                    <option value="none">Không lật</option>
+                                    <option value="horizontal">Lật ngang (↔)</option>
+                                    <option value="vertical">Lật dọc (↕)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div class="form-group">
+                                <label for="proc-width">Rộng mới (0 = gốc)</label>
+                                <input type="number" id="proc-width" value="0" min="0" max="6000" step="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="proc-format">Định dạng xuất</label>
+                                <select id="proc-format">
+                                    <option value="png">PNG (Nét nhất)</option>
+                                    <option value="jpg">JPG (Nhẹ)</option>
+                                    <option value="webp">WebP (Tối ưu)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Chất lượng <span class="val-badge" id="quality-val">92%</span></label>
+                            <input type="range" id="proc-quality" min="50" max="100" step="2" value="92" oninput="document.getElementById('quality-val').innerText = this.value + '%'">
+                        </div>
+
+                        <button type="button" class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px;font-size:14.5px" id="btn-submit-img" onclick="handleProcessImages()">
+                            🚀 Áp Dụng &amp; Xuất Hàng Loạt
+                        </button>
+                    </div>
+                </main>
+
+                <!-- PAGE 4: TRANG QUẢN LÝ ẢNH -->
+                <main id="page-storage" class="page-card hidden">
+                    <div class="page-head">
+                        <div>
+                            <h2>🗂️ Trang Quản Lý Kho Lưu Trữ Ảnh</h2>
+                            <p>Quản lý toàn bộ ảnh đã xử lý &amp; đóng dấu — tìm kiếm, xem Lightbox, tải ZIP hoặc xóa vĩnh viễn.</p>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                            <input type="search" id="storage-search" placeholder="Tìm tên ảnh, engine, bộ lọc..." style="width:220px" oninput="renderHistoryGallery()">
+                            <button type="button" class="btn btn-soft btn-sm" onclick="downloadAllStorageZip()">📦 Tải toàn kho (.ZIP)</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllHistory()">🗑️ Xóa sạch kho</button>
+                        </div>
+                    </div>
+                    <div class="gallery" id="history-gallery"></div>
+                </main>
+
+                <!-- PAGE 5: TRANG CÁ NHÂN & BẢO MẬT QUYỀN TRUY CẬP (RBAC) -->
+                <main id="page-profile" class="page-card hidden">
+                    <div class="page-head">
+                        <div>
+                            <h2>🛡️ Trang Cá Nhân, Phiên 24h &amp; Bảo Mật Quyền Truy Cập</h2>
+                            <p>Thông tin định danh người dùng, vòng đếm ngược tự đăng xuất 24h, ma trận phân quyền RBAC và nhật ký bảo mật MySQL.</p>
+                        </div>
+                        <button type="button" class="btn btn-soft btn-sm" onclick="loadSecurityOverview()">🔄 Làm mới bảo mật</button>
+                    </div>
+
+                    <div class="profile-grid">
+                        <div class="profile-card">
+                            <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+                                <div class="profile-avatar" id="prof-avatar">U</div>
+                                <div>
+                                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                                        <h3 style="font-size:20px;font-weight:800" id="prof-name">User</h3>
+                                        <span class="role-badge" id="prof-role-badge">USER</span>
+                                    </div>
+                                    <span style="font-size:12.5px;color:var(--success);font-weight:700" id="prof-status-text">● Tài khoản đang hoạt động (ACTIVE)</span>
+                                </div>
+                            </div>
+
+                            <!-- Animated 24h Countdown Ring -->
+                            <div class="session-ring-card">
+                                <svg class="ring-svg" viewBox="0 0 88 88">
+                                    <circle class="ring-bg" cx="44" cy="44" r="36"></circle>
+                                    <circle class="ring-fg" id="session-ring-fg" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="0"></circle>
+                                </svg>
+                                <div>
+                                    <div style="font-size:12px;color:var(--text-muted);font-weight:700">Phiên bảo mật JWT tự đăng xuất sau 24 giờ</div>
+                                    <div style="font-size:24px;font-weight:800;color:var(--pink-500);font-variant-numeric:tabular-nums" id="prof-timer">24:00:00</div>
+                                    <div style="font-size:11.5px;color:var(--text-secondary)">Hết hạn lúc: <b id="prof-expire-at">--</b></div>
+                                </div>
+                            </div>
+
+                            <div class="profile-row"><span>Mã định danh (User ID)</span><b id="prof-id">#1</b></div>
+                            <div class="profile-row"><span>Tên đăng nhập</span><b id="prof-username">User</b></div>
+                            <div class="profile-row"><span>Email đăng ký</span><b id="prof-email">user@sakurapix.vn</b></div>
+                            <div class="profile-row"><span>Tổng ảnh đang lưu trong kho</span><b id="prof-count">0 ảnh</b></div>
+                            <div class="profile-row"><span>Dung lượng kho ảnh</span><b id="prof-bytes">0 KB</b></div>
+
+                            <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+                                <button type="button" class="btn btn-soft" onclick="exportPresetsJson()">⬇️ Xuất Preset (.JSON)</button>
+                                <button type="button" class="btn btn-primary" onclick="logout()">🔒 Đăng xuất ngay</button>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3 style="font-size:16px;font-weight:800;margin-bottom:14px">🔐 Đổi Mật Khẩu Bảo Mật</h3>
+                            <form onsubmit="event.preventDefault(); handleChangePassword();">
+                                <div class="form-group">
+                                    <label for="cp-old">Mật khẩu hiện tại</label>
+                                    <div class="input-anim-wrap"><input type="password" id="cp-old" placeholder="••••••••"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cp-new">Mật khẩu mới</label>
+                                    <div class="input-anim-wrap"><input type="password" id="cp-new" placeholder="Tối thiểu 4 ký tự"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">Cập nhật mật khẩu (bcrypt)</button>
+                            </form>
+
+                            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+                                <h4 style="font-size:13.5px;font-weight:800;margin-bottom:10px">🛡️ Cơ Chế Bảo Mật Hệ Thống</h4>
+                                <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--text-secondary)">
+                                    <div>• <b>Xác thực:</b> JWT HS256 ký số, tự hủy phiên sau đúng 24 giờ</div>
+                                    <div>• <b>Mật khẩu:</b> Băm một chiều bcrypt (10 salt rounds)</div>
+                                    <div>• <b>Chống dò mật khẩu:</b> Rate-limit 15 lần sai / 15 phút theo IP</div>
+                                    <div>• <b>Phân quyền RBAC:</b> Kiểm tra trực tiếp vai trò &amp; trạng thái khóa trên MySQL ở mọi request</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RBAC Permission Matrix + Audit Log -->
+                    <div class="security-grid">
+                        <div class="profile-card">
+                            <h3 style="font-size:16px;font-weight:800">🔑 Ma Trận Quyền Truy Cập (RBAC)</h3>
+                            <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px">Các quyền được hệ thống cấp phép cho vai trò hiện tại của bạn.</p>
+                            <div class="perm-list" id="rbac-perm-list"></div>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3 style="font-size:16px;font-weight:800">📜 Nhật Ký Bảo Mật Thời Gian Thực (Audit Log)</h3>
+                            <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px">Ghi nhận mọi thao tác đăng nhập, đổi mật khẩu, xử lý ảnh và truy cập bị từ chối.</p>
+                            <div class="sec-table-wrap" style="max-height:290px;overflow-y:auto">
+                                <table class="sec-table">
+                                    <thead>
+                                        <tr><th>Thời gian</th><th>Tài khoản</th><th>Hành động</th><th>Trạng thái</th><th>Chi tiết</th></tr>
+                                    </thead>
+                                    <tbody id="audit-log-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN ONLY: User Access Control Panel -->
+                    <div class="profile-card hidden" id="admin-users-panel" style="margin-top:20px">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                            <div>
+                                <h3 style="font-size:16px;font-weight:800">👑 Bảng Quản Trị Quyền Truy Cập Người Dùng (Chỉ ADMIN)</h3>
+                                <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px">Cấp/hạ quyền ADMIN hoặc khóa/mở khóa quyền truy cập tài khoản trực tiếp trên MySQL XAMPP.</p>
+                            </div>
+                            <span class="role-badge">ADMIN ACCESS GRANTED</span>
+                        </div>
+                        <div class="sec-table-wrap">
+                            <table class="sec-table">
+                                <thead>
+                                    <tr><th>ID</th><th>Tài khoản</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Số ảnh</th><th>Đăng nhập gần nhất</th><th>Thao tác quyền</th></tr>
+                                </thead>
+                                <tbody id="admin-users-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="modal-backdrop hidden" onclick="if (event.target === this) closeLightbox();">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div>
+                    <h3 id="lb-title" style="font-size:16px;font-weight:800">Xem ảnh</h3>
+                    <div id="lb-sub" style="font-size:12.5px;color:var(--text-muted);margin-top:2px"></div>
+                </div>
+                <button type="button" class="icon-btn" onclick="closeLightbox()">✕</button>
+            </div>
+            <img id="lb-img" class="lightbox-img" alt="Lightbox preview">
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+                <a id="lb-download" class="btn btn-primary btn-sm" download>⬇ Tải ảnh về máy</a>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closeLightbox()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog Modal -->
+    <div id="confirm-modal" class="modal-backdrop hidden" onclick="if (event.target === this) resolveConfirm(false);">
+        <div class="modal-box" style="max-width:430px">
+            <h3 id="confirm-title" style="font-size:17px;font-weight:800;margin-bottom:8px">Xác nhận thao tác</h3>
+            <p id="confirm-text" style="font-size:13.5px;color:var(--text-secondary);margin-bottom:22px"></p>
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="resolveConfirm(false)">Hủy bỏ</button>
+                <button type="button" class="btn btn-danger btn-sm" style="padding:9px 16px;font-size:13px" onclick="resolveConfirm(true)">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "batchimagetool_web",
+  "version": "2.0.0",
+  "description": "SakuraPix Studio — Full-Stack Node.js + MySQL XAMPP + Java NetBeans Batch Image & Watermark Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "batch-image",
+    "watermark",
+    "nodejs",
+    "mysql",
+    "xampp",
+    "netbeans",
+    "java"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jimp": "^1.6.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6"
+  }
+}

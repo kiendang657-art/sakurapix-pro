@@ -1,50 +1,61 @@
 # SakuraPix Pro
 
-Ứng dụng xử lý ảnh SakuraPix Pro - Phiên bản web app.
+Ứng dụng web đóng dấu và chỉnh sửa ảnh hàng loạt, phát triển từ bài tập lớn môn Lập trình Java.
 
-[Demo Netlify](https://sakurapix-pro.netlify.app)
+**Demo giao diện:** https://sakurapix-pro.netlify.app (bấm "Dùng thử tài khoản Demo")
 
-## Chức năng 
+> Bản demo chỉ chạy phần giao diện, dữ liệu lưu trong trình duyệt. Muốn dùng đủ API và MySQL thì chạy trên máy theo hướng dẫn bên dưới.
 
-- Áp dụng bộ lọc màu và hiệu ứng ảnh 
-- Chỉnh sửa ảnh (cắt, xoay, lật)
-- Xuất file ảnh đã chỉnh sửa
-- [TODO] Thư viện ảnh - lưu và chia sẻ ảnh 
-- [TODO] Chuyển đổi định dạng ảnh hàng loạt
-- [TODO] Trình tạo ảnh tổng hợp AI
+## Chức năng
+
+- Đóng dấu chữ hoặc logo lên ảnh, chọn vị trí, màu, độ mờ
+- Bộ lọc màu, chỉnh độ sáng, tương phản, độ mờ
+- Xoay, lật, đổi kích thước ảnh
+- Xử lý tối đa 50 ảnh một lần, xuất PNG, JPG, WebP
+- Lưu lịch sử ảnh, tải về file ZIP
+- Đăng ký, đăng nhập, phân quyền ADMIN/USER
+- Trang quản trị: đổi quyền, khóa tài khoản, xem nhật ký bảo mật
 
 ## Công nghệ
 
-- **Front-end:** HTML5 Canvas, CSS, JavaScript 
-- **Back-end:** Node.js, Express, Java (xử lý ảnh)
+- **Backend:** Node.js, Express, REST API
 - **Cơ sở dữ liệu:** MySQL
-- **Bảo mật:** JWT, bcrypt, rate limit, audit log
+- **Frontend:** HTML, CSS, JavaScript (Canvas)
+- **Xử lý ảnh:** Canvas, Jimp, Java
+- **Bảo mật:** JWT, bcrypt, giới hạn 15 lần đăng nhập sai trong 15 phút
 
-## Cài đặt
+## Chạy trên máy
 
-1. Clone repo
-2. Cài đặt Node.js, npm, Java, MySQL 
-3. Tạo database MySQL `btl_xuly_anh` và chạy script `database/btl_xuly_anh.sql`  
-4. Tạo file `.env` với biến môi trường (xem mẫu `.env.example`)
-5. cd vào `BatchImageTool_web/`, chạy `npm install` 
-6. Chạy `node db.js` để tạo bảng và dữ liệu ban đầu
-7. Chạy `npm start` để khởi động server
-8. Mở http://localhost:7080
+Cần có Node.js 22 trở lên, XAMPP (MySQL) và Java 17 nếu dùng chế độ xử lý bằng Java.
 
-## Triển khai
+1. Tải mã nguồn và cài thư viện:
 
-- Đẩy nhánh `main` lên GitHub
-- Link repo với Netlify
-- Netlify tự động deploy nhánh `main` 
+```bash
+git clone https://github.com/kiendang657-art/sakurapix-pro.git
+cd sakurapix-pro/BatchImageTool_web
+npm install
+```
+
+2. Tạo file `.env` trong thư mục `BatchImageTool_web`:
+
+```
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=btl_xuly_anh
+JWT_SECRET=chuoi_bi_mat_cua_ban
+ADMIN_PASSWORD=mat_khau_admin_cua_ban
+```
+
+3. Bật MySQL trong XAMPP, rồi chạy:
+
+```bash
+npm start
+```
+
+4. Mở http://localhost:3000. Database và các bảng được tạo tự động.
 
 ## Tác giả
 
-Đặng Văn Kiên - 0246800205002
-"Thêm file README.md"
-[TODO] Thư viện ảnh - lưu và chia sẻ ảnh
-[TODO] Chuyển đổi định dạng ảnh hàng loạt
-[TODO] Trình tạo ảnh tổng hợp AI
-- [ ] Thư viện ảnh - lưu và chia sẻ ảnh
-- [ ] Chuyển đổi định dạng ảnh hàng loạt
-- [ ] Trình tạo ảnh tổng hợp AI
-- [x] Tính năng đã hoàn thành
+Đặng Văn Kiên
